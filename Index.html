@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction K-Cash | Login</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .login-container {
+            max-width: 400px;
+            width: 100%;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .login-container h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-container p {
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .login-error {
+            color: #ff4757;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .controls {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid #eee;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: end;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="Number"]:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input[type="file"] {
+            padding: 8px;
+            background: white;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            margin-right: 10px;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #48cab2, #2dd4bf);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 202, 178, 0.3);
+        }
+
+        .btn-purple {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(118, 75, 162, 0.3);
+        }
+
+        .display-area {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s ease;
+            white-space: nowrap;
+            overflow: visible;
+            word-wrap: break-word;
+            max-width: none;
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background-color: #e3f2fd;
+        }
+
+        .data-table tr:last-child {
+            background: linear-gradient(45deg, #ffd700, #ffed4e) !important;
+            font-weight: 600;
+        }
+
+        .export-controls {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .info-card {
+            background: linear-gradient(45deg, #48cab2, #2dd4bf);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .message-display {
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error {
+            background: #ff4757;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .search-results {
+            background: white;
+            border: 2px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            position: absolute;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .search-result-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-result-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        
+        .modal-content.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .modal-content h2 {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .modal-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* New styles for the input-button group */
+        .modal-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-input-group input {
+            flex-grow: 1;
+        }
+        
+        .modal-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn-confirm {
+            background: linear-gradient(45deg, #48cab2, #2dd4bf);
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .modal-btn-check {
+            width: auto;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 20px;
+        }
+        
+        .modal-btn-cancel {
+            background: #eee;
+            color: #333;
+        }
+        
+        .text-correct {
+            color: #48cab2;
+        }
+        
+        .text-incorrect {
+            color: #ff4757;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Temporary CSS for capturing full table content */
+        .temp-table-for-export {
+            position: absolute !important;
+            left: -9999px !important;
+            top: -9999px !important;
+            width: auto !important;
+            height: auto !important;
+            overflow: visible !important;
+            display: block !important;
+        }
+
+        .user-list-container {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .user-list-container h3 {
+            font-size: 1em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .user-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .user-badge {
+            background: #e3f2fd;
+            color: #667eea;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-delete {
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin-left: 5px;
+        }
+
+        .log-container {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .log-container h3 {
+            margin-bottom: 10px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .log-entry {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-time {
+            color: #999;
+            margin-right: 10px;
+        }
+
+        .log-export-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .log-export-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* File input group styles */
+        .file-input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-input-display {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-input-display:hover {
+            border-color: #667eea;
+        }
+
+        .file-input-edit-btn {
+            padding: 12px 15px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-edit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .file-input-hidden {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .control-group {
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .data-table {
+                font-size: 14px;
+                overflow-x: auto;
+                display: block;
+                white-space: nowrap;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 8px 10px;
+            }
+            
+            .file-input-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loginScreen" class="login-container">
+        <h1>เข้าสู่ระบบ</h1>
+        <p>กรุณากรอกชื่อผู้ใช้และรหัสผ่านเพื่อใช้งาน</p>
+        <div class="login-form">
+            <input type="text" id="username" placeholder="ชื่อผู้ใช้">
+            <input type="password" id="password" placeholder="รหัสผ่าน">
+            <button class="login-btn" onclick="handleLogin()">เข้าสู่ระบบ</button>
+            <div id="loginError" class="login-error">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+        </div>
+    </div>
+
+    <div id="mainApp" class="container" style="display: none;">
+        <div class="header">
+            <div id="userDisplay" style="position: absolute; top: 20px; left: 20px; font-weight: bold; color: #fff; background: rgba(102,126,234,0.7); padding: 8px 18px; border-radius: 20px; font-size: 15px;">
+                </div>
+            <h1>🔥 Transaction_K-Cash </h1>
+            <p>ระบบโหลดและจัดการข้อมูลอัตโนมัติ</p>
+            <button class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <div class="input-group" id="fileInputGroup">
+                    <label for="fileInput">📁 เลือกไฟล์ Excel:</label>
+                    <div class="file-input-container">
+                        <div id="fileInputDisplay" class="file-input-display" onclick="document.getElementById('fileInput').click()">
+                            ไม่ได้เลือกไฟล์
+                        </div>
+                        <button id="editFileBtn" class="file-input-edit-btn" onclick="showFileEditModal()">แก้ไข</button>
+                        <input type="file" id="fileInput" accept=".xlsx,.xls" class="file-input-hidden" onchange="handleFileSelect(this)">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="employeeSearch">🔍 ค้นหา ID Branch:</label>
+                    <input type="text" id="employeeSearch" placeholder="ค้นหา ID Branch" value="">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                <div class="input-group">
+                    <label for="recordCount">📊 จำนวนรายการ:</label>
+                    <input type="number" id="recordCount" placeholder="กรอกจำนวน" min="1" max="1000" value="10">
+                </div>
+                <button class="btn btn-primary" onclick="loadData()">🚀 Load Data</button>
+            </div>
+
+            <div class="info-card">
+                <strong>💡 คำแนะนำ:</strong> เลือกไฟล์ Excel จากเครื่องของคุณ ค้นหา ID Branch
+                แล้วกำหนดจำนวนรายการที่ต้องการจากรายการล่างสุด
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button id="addUserMainBtn" class="btn btn-purple">
+                    <i class="fas fa-user-plus"></i> เพิ่มผู้ใช้ใหม่
+                </button>
+            </div>
+            
+            <div id="addUserMessage" class="message-display"></div>
+        </div>
+
+        <div class="display-area">
+            <div class="loading" id="loadingIndicator">
+                <div class="spinner"></div>
+                <p>กำลังโหลดข้อมูล...</p>
+            </div>
+
+            <div class="error" id="errorMessage"></div>
+
+            <div id="dataDisplay">
+                <h3>📋 แสดงข้อมูล</h3>
+                <p>กรุณาเลือกไฟล์ Excel และค้นหาชื่อ ID Branch แล้วกด Load Data เพื่อเริ่มต้น</p>
+            </div>
+
+            <div class="export-controls" id="exportControls" style="display: none;">
+                <h4>📤 Export ข้อมูล:</h4>
+                <button class="btn btn-secondary" onclick="exportToPDF()">📄 Export PDF</button>
+                <button class="btn btn-success" onclick="exportToExcel()">📊 Export Excel</button>
+            </div>
+
+            <div id="logContainer" class="log-container" style="display: none;">
+                <h3>
+                    <span><i class="fas fa-history"></i> บันทึกการใช้งาน</span>
+                    <button class="log-export-btn" onclick="exportLogToExcel()"><i class="fas fa-file-export"></i> Export Log</button>
+                </h3>
+                <div id="logEntries"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div id="step1">
+                <h2>กรอกรหัสผ่านหลัก</h2>
+                <p>รหัสผ่านเพื่อยืนยันสิทธิ์</p>
+                <input type="password" id="masterPasswordInput" placeholder="รหัสผ่านหลัก" class="modal-input">
+                <div id="modalMessage1" class="message-display"></div>
+                <button id="submitMasterPasswordBtn" class="modal-btn modal-btn-confirm">ยืนยัน</button>
+                <button id="closeModalBtn" class="modal-btn modal-btn-cancel">ยกเลิก</button>
+            </div>
+
+            <div id="step2" class="hidden">
+                <h2>สร้างผู้ใช้ใหม่</h2>
+                <p>กรอกชื่อผู้ใช้และรหัสผ่านสำหรับผู้ใช้ใหม่</p>
+
+                <div id="userListContainer" class="user-list-container">
+                    </div>
+
+                <div class="modal-input-group">
+                    <input type="text" id="newUsernameInput" placeholder="ชื่อผู้ใช้ใหม่" class="modal-input">
+                    <button id="checkUsernameBtn" class="modal-btn modal-btn-check"><i class="fas fa-check"></i></button>
+                </div>
+
+                <input type="password" id="newPasswordInput" placeholder="รหัสผ่านใหม่" class="modal-input">
+                <div id="modalMessage2" class="message-display"></div>
+                <button id="submitNewUserBtn" class="modal-btn modal-btn-confirm" disabled>บันทึกผู้ใช้</button>
+                <button id="backToMasterPasswordBtn" class="modal-btn modal-btn-cancel">ย้อนกลับ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="fileEditModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>กรอกรหัสผ่านเพื่อแก้ไขไฟล์</h2>
+            <p>กรุณากรอกรหัสผ่าน 1234 เพื่อทำการแก้ไข</p>
+            <input type="password" id="fileEditPassword" placeholder="รหัสผ่าน" class="modal-input">
+            <div id="fileEditMessage" class="message-display"></div>
+            <button id="confirmFileEditBtn" class="modal-btn modal-btn-confirm">ยืนยัน</button>
+            <button id="cancelFileEditBtn" class="modal-btn modal-btn-cancel">ยกเลิก</button>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>ยืนยันการลบ</h2>
+            <p>คุณต้องการลบผู้ใช้ <strong id="deleteUsernameText"></strong> ใช่หรือไม่?</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button id="confirmDeleteBtn" class="modal-btn modal-btn-confirm" style="width: 50%;">ยืนยัน</button>
+                <button id="cancelDeleteBtn" class="modal-btn modal-btn-cancel" style="width: 50%;">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data and State Variables
+        let currentData = [];
+        let excelData = [];
+        let excelHeaders = [];
+        let allEmployees = [];
+        let selectedEmployee = '';
+        let isUsernameAvailable = false; // New state variable
+        let selectedFile = null;
+
+        // --- Simulated User Management Data ---
+        // This array will hold the list of all created users.
+        let users = [
+            { username: 'admin', password: '246810' },
+            { username: 'user1', password: '123' }
+        ];
+        let loggedInUser = null;
+        let userToDelete = null;
+
+        // --- Login Log System ---
+        let loginLogs = [];
+
+        // Function to add log entry
+        function addLogEntry(action, user = null) {
+            const now = new Date();
+            const timestamp = now.toLocaleString('th-TH', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            
+            const logEntry = {
+                timestamp: timestamp,
+                action: action,
+                user: user || (loggedInUser ? loggedInUser.username : 'Unknown')
+            };
+            
+            loginLogs.push(logEntry);
+            updateLogDisplay();
+        }
+
+        // Function to update log display
+        function updateLogDisplay() {
+            const logEntriesDiv = document.getElementById('logEntries');
+            let html = '';
+            
+            // Display logs in reverse order (newest first)
+            const recentLogs = loginLogs.slice(-20).reverse();
+            
+            if (recentLogs.length === 0) {
+                html = '<div class="log-entry">ไม่มีบันทึกการใช้งาน</div>';
+            } else {
+                recentLogs.forEach(log => {
+                    html += `<div class="log-entry"><span class="log-time">${log.timestamp}</span> ${log.user} - ${log.action}</div>`;
+                });
+            }
+            
+            logEntriesDiv.innerHTML = html;
+        }
+
+        // Function to export logs to Excel
+        function exportLogToExcel() {
+            if (loginLogs.length === 0) {
+                alert('ไม่มีข้อมูล Log สำหรับ Export');
+                return;
+            }
+
+            // Prepare data for export
+            const logData = loginLogs.map(log => ({
+                'เวลา': log.timestamp,
+                'ผู้ใช้': log.user,
+                'กิจกรรม': log.action
+            }));
+
+            // Create worksheet and workbook
+            const worksheet = XLSX.utils.json_to_sheet(logData);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Log_Data");
+            XLSX.writeFile(workbook, "log_export.xlsx");
+            
+            addLogEntry('Export Log สำเร็จ');
+        }
+
+        // Check for an existing session token on page load
+        window.addEventListener('load', () => {
+            const token = sessionStorage.getItem('authToken');
+            if (token) {
+                const username = token.replace('user-authenticated-', '');
+                loggedInUser = users.find(u => u.username === username) || null;
+
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                document.title = 'Transaction K-Cash';
+                updateAdminUI();
+                displayUserList();
+                updateUserDisplay();
+                addLogEntry('เข้าสู่ระบบ');
+                updateLogVisibility();
+                updateFileInputVisibility();
+            } else {
+                document.getElementById('loginScreen').style.display = 'block';
+                document.getElementById('mainApp').style.display = 'none';
+                updateUserDisplay();
+            }
+            updateLogDisplay();
+        });
+
+        // --- Login System ---
+        const correctUsername = 'Test';
+        const correctPassword = '123';
+
+        function handleLogin() {
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const loginError = document.getElementById('loginError');
+
+            const enteredUsername = usernameInput.value.trim();
+            const enteredPassword = passwordInput.value.trim();
+
+            if (enteredUsername === '' || enteredPassword === '') {
+                loginError.textContent = 'กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';
+                loginError.style.display = 'block';
+                return;
+            }
+
+            // ตรวจสอบข้อมูลผู้ใช้จาก users
+            const foundUser = users.find(user => user.username === enteredUsername && user.password === enteredPassword);
+
+            if (foundUser) {
+                sessionStorage.setItem('authToken', 'user-authenticated-' + foundUser.username);
+                loggedInUser = foundUser;
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                document.title = 'Transaction K-Cash';
+                loginError.style.display = 'none';
+                updateAdminUI();
+                updateUserDisplay();
+                addLogEntry('เข้าสู่ระบบ');
+                updateLogVisibility();
+                updateFileInputVisibility();
+            } else {
+                loginError.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+                loginError.style.display = 'block';
+                addLogEntry('พยายามเข้าสู่ระบบ (ล้มเหลว)', enteredUsername);
+            }
+        }
+
+        function logout() {
+            // Remove the token from sessionStorage
+            sessionStorage.removeItem('authToken');
+
+            // Reset UI and show login screen
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginError').style.display = 'none';
+            document.title = 'Transaction K-Cash | Login';
+            updateUserDisplay();
+            
+            addLogEntry('ออกจากระบบ');
+        }
+
+        // Function to update log visibility based on user role
+        function updateLogVisibility() {
+            const logContainer = document.getElementById('logContainer');
+            if (loggedInUser && loggedInUser.username === 'admin') {
+                logContainer.style.display = 'block';
+            } else {
+                logContainer.style.display = 'none';
+            }
+        }
+
+        // Function to update file input visibility based on user role
+        function updateFileInputVisibility() {
+            const fileInputGroup = document.getElementById('fileInputGroup');
+            if (loggedInUser && loggedInUser.username === 'admin') {
+                fileInputGroup.style.display = 'block';
+            } else {
+                fileInputGroup.style.display = 'none';
+            }
+            
+            // แสดงช่องค้นหา ID ให้กับทุก user
+            const searchInputGroup = document.querySelectorAll('.input-group')[1]; // ช่องค้นหา ID Branch
+            if (searchInputGroup) {
+                searchInputGroup.style.display = 'block';
+            }
+        }
+
+        document.getElementById('password').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                handleLogin();
+            }
+        });
+
+        // --- File Edit Modal System ---
+        function showFileEditModal() {
+            document.getElementById('fileEditPassword').value = '';
+            document.getElementById('fileEditMessage').style.display = 'none';
+            showModal('fileEditModal');
+        }
+
+        document.getElementById('confirmFileEditBtn').addEventListener('click', function() {
+            const password = document.getElementById('fileEditPassword').value;
+            if (password === '1234') {
+                hideModal('fileEditModal');
+                document.getElementById('fileInput').click();
+            } else {
+                document.getElementById('fileEditMessage').textContent = 'รหัสผ่านไม่ถูกต้อง';
+                document.getElementById('fileEditMessage').className = 'message-display text-incorrect';
+                document.getElementById('fileEditMessage').style.display = 'block';
+            }
+        });
+
+        document.getElementById('cancelFileEditBtn').addEventListener('click', function() {
+            hideModal('fileEditModal');
+        });
+
+        document.getElementById('fileEditPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('confirmFileEditBtn').click();
+            }
+        });
+
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                selectedFile = input.files[0];
+                document.getElementById('fileInputDisplay').textContent = selectedFile.name;
+                addLogEntry(`เลือกไฟล์: ${selectedFile.name}`);
+            }
+        }
+
+        // --- Add User Modal System ---
+        const addUserMainBtn = document.getElementById('addUserMainBtn');
+        const addUserMessage = document.getElementById('addUserMessage');
+        const passwordModal = document.getElementById('passwordModal');
+        const masterPasswordInput = document.getElementById('masterPasswordInput');
+        const newUsernameInput = document.getElementById('newUsernameInput');
+        const newPasswordInput = document.getElementById('newPasswordInput');
+        const submitMasterPasswordBtn = document.getElementById('submitMasterPasswordBtn');
+        const checkUsernameBtn = document.getElementById('checkUsernameBtn');
+        const submitNewUserBtn = document.getElementById('submitNewUserBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const backToMasterPasswordBtn = document.getElementById('backToMasterPasswordBtn');
+        const modalMessage1 = document.getElementById('modalMessage1');
+        const modalMessage2 = document.getElementById('modalMessage2');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+
+        const MASTER_PASSWORD = "1234"; // Master password for authorization
+        
+        // Function to display the list of current users
+        function displayUserList() {
+            const userListContainer = document.getElementById('userListContainer');
+            if (users.length === 0) {
+                userListContainer.innerHTML = '<h3>รายชื่อผู้ใช้ปัจจุบัน:</h3><p style="color: #666;">ยังไม่มีผู้ใช้ถูกสร้าง</p>';
+                return;
+            }
+
+            let html = `<h3>รายชื่อผู้ใช้ปัจจุบัน:</h3><div class="user-list">`;
+            users.forEach(user => {
+                // Admin cannot delete themselves
+                const deleteButton = (loggedInUser && loggedInUser.username === 'admin' && user.username !== 'admin')
+                    ? `<button class="btn-delete" onclick="showDeleteConfirmation('${user.username}')"><i class="fas fa-trash"></i></button>`
+                    : '';
+                html += `<div class="user-badge"><i class="fas fa-user"></i> ${user.username}${deleteButton}</div>`;
+            });
+            html += `</div>`;
+            userListContainer.innerHTML = html;
+        }
+
+        // Modal show/hide
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            document.querySelector(`#${modalId} .modal-content`).classList.add('show');
+        }
+        function hideModal(modalId) {
+            const modal = document.getElementById(modalId);
+            document.querySelector(`#${modalId} .modal-content`).classList.remove('show');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Show delete confirmation
+        function showDeleteConfirmation(username) {
+            userToDelete = username;
+            document.getElementById('deleteUsernameText').textContent = username;
+            showModal('deleteModal');
+        }
+
+        // Delete user
+        function deleteUser() {
+            if (userToDelete) {
+                users = users.filter(user => user.username !== userToDelete);
+                hideModal('deleteModal');
+                addUserMessage.textContent = `✔ ผู้ใช้ "${userToDelete}" ถูกลบแล้ว!`;
+                addUserMessage.className = 'message-display btn-secondary';
+                addUserMessage.style.display = 'block';
+                userToDelete = null;
+                displayUserList();
+                addLogEntry(`ลบผู้ใช้: ${userToDelete}`);
+                setTimeout(() => {
+                    addUserMessage.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Event listeners for delete modal
+        document.getElementById('confirmDeleteBtn').addEventListener('click', deleteUser);
+        document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+            hideModal('deleteModal');
+            userToDelete = null;
+        });
+
+        // Event listener for the "Add New User" button
+        addUserMainBtn.addEventListener('click', () => {
+            showModal('passwordModal');
+            // Call this function when the modal is first opened
+            displayUserList(); 
+        });
+
+        // Event listener for the "Confirm" button in the modal (Step 1)
+        submitMasterPasswordBtn.addEventListener('click', () => {
+            const enteredPassword = masterPasswordInput.value;
+            if (enteredPassword === MASTER_PASSWORD) {
+                modalMessage1.textContent = 'รหัสผ่านถูกต้อง! โปรดกรอกข้อมูลผู้ใช้ใหม่';
+                modalMessage1.className = 'message-display text-correct';
+                modalMessage1.style.display = 'block';
+
+                setTimeout(() => {
+                    step1.classList.add('hidden');
+                    step2.classList.remove('hidden');
+                    newUsernameInput.focus();
+                }, 1000);
+            } else {
+                modalMessage1.textContent = 'รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง';
+                modalMessage1.className = 'message-display text-incorrect';
+                modalMessage1.style.display = 'block';
+                masterPasswordInput.value = '';
+                addLogEntry('พยายามเพิ่มผู้ใช้ (รหัสผ่านหลักไม่ถูกต้อง)');
+            }
+        });
+
+        // Function to check username availability
+        function checkUsernameAvailability() {
+            const newUsername = newUsernameInput.value.trim();
+            if (newUsername.length === 0) {
+                modalMessage2.textContent = 'กรุณากรอกชื่อผู้ใช้';
+                modalMessage2.className = 'message-display text-incorrect';
+                modalMessage2.style.display = 'block';
+                submitNewUserBtn.disabled = true;
+                return;
+            }
+
+            // Simulate a server check delay
+            modalMessage2.textContent = 'กำลังตรวจสอบ...';
+            modalMessage2.className = 'message-display';
+            modalMessage2.style.display = 'block';
+            submitNewUserBtn.disabled = true;
+
+            setTimeout(() => {
+                if (users.some(user => user.username.toLowerCase() === newUsername.toLowerCase())) {
+                    modalMessage2.textContent = `ชื่อผู้ใช้ "${newUsername}" มีอยู่แล้ว`;
+                    modalMessage2.className = 'message-display text-incorrect';
+                    modalMessage2.style.display = 'block';
+                    isUsernameAvailable = false;
+                } else {
+                    modalMessage2.textContent = `✔ ชื่อผู้ใช้ "${newUsername}" สามารถใช้งานได้!`;
+                    modalMessage2.className = 'message-display text-correct';
+                    modalMessage2.style.display = 'block';
+                    isUsernameAvailable = true;
+                    submitNewUserBtn.disabled = false;
+                }
+            }, 1000);
+        }
+
+        // Event listener for the "Check" button
+        checkUsernameBtn.addEventListener('click', checkUsernameAvailability);
+        
+        // Event listener for input change to reset state
+        newUsernameInput.addEventListener('input', () => {
+            modalMessage2.style.display = 'none';
+            submitNewUserBtn.disabled = true;
+            isUsernameAvailable = false;
+        });
+
+
+        // Event listener for the "Save User" button in the modal (Step 2)
+        submitNewUserBtn.addEventListener('click', () => {
+            const newUsername = newUsernameInput.value;
+            const newPassword = newPasswordInput.value;
+
+            // Final check before saving
+            if (!isUsernameAvailable) {
+                modalMessage2.textContent = 'กรุณาตรวจสอบชื่อผู้ใช้ก่อนบันทึก';
+                modalMessage2.className = 'message-display text-incorrect';
+                modalMessage2.style.display = 'block';
+                return;
+            }
+
+            if (newUsername.trim() === '' || newPassword.trim() === '') {
+                modalMessage2.textContent = 'กรุณากรอกชื่อผู้ใช้และรหัสผ่านให้ครบถ้วน';
+                modalMessage2.className = 'message-display text-incorrect';
+                modalMessage2.style.display = 'block';
+                return;
+            }
+
+            modalMessage2.textContent = `กำลังสร้างผู้ใช้: ${newUsername}...`;
+            modalMessage2.className = 'message-display text-correct';
+            modalMessage2.style.display = 'block';
+
+            // Simulate user creation and add to the users array
+            setTimeout(() => {
+                users.push({ username: newUsername, password: newPassword }); // Add new user to the list
+                hideModal('passwordModal');
+                addUserMessage.textContent = `✔ ผู้ใช้ "${newUsername}" ถูกเพิ่มแล้ว!`;
+                addUserMessage.className = 'message-display btn-success';
+                addUserMessage.style.display = 'block';
+                
+                // Update the user list on the main app
+                displayUserList();
+                addLogEntry(`เพิ่มผู้ใช้ใหม่: ${newUsername}`);
+
+                // Hide the success message after 3 seconds for better UX
+                setTimeout(() => {
+                    addUserMessage.style.display = 'none';
+                }, 3000);
+            }, 1000);
+        });
+
+        // Event listener for the "Cancel" button in the modal
+        closeModalBtn.addEventListener('click', () => hideModal('passwordModal'));
+
+        // Event listener for the "Back" button in the modal (Step 2)
+        backToMasterPasswordBtn.addEventListener('click', () => {
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+            masterPasswordInput.focus();
+        });
+
+        // Event listener for Enter key on master password input
+        masterPasswordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitMasterPasswordBtn.click();
+            }
+        });
+
+        // Event listener for Enter key on new password input
+        newPasswordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !submitNewUserBtn.disabled) {
+                submitNewUserBtn.click();
+            }
+        });
+        
+        // Event listener for Enter key on new username input
+        newUsernameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                checkUsernameAvailability();
+            }
+        });
+
+        // --- Main App Logic ---
+        async function loadExcelData() {
+            try {
+                const fileInput = document.getElementById('fileInput');
+
+                if (!selectedFile) {
+                    throw new Error('กรุณาเลือกไฟล์ Excel');
+                }
+
+                const data = await selectedFile.arrayBuffer();
+                const workbook = XLSX.read(data, {
+                    type: 'array'
+                });
+                const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                const jsonData = XLSX.utils.sheet_to_json(worksheet);
+
+                if (jsonData.length === 0) {
+                    throw new Error('ไฟล์ Excel ไม่มีข้อมูล');
+                }
+
+                excelHeaders = Object.keys(jsonData[0]);
+
+                excelData = jsonData.map((row, index) => {
+                    return {
+                        rowIndex: index + 1,
+                        ...row
+                    };
+                });
+
+                const employeeField = excelHeaders.find(header =>
+                    header.toLowerCase().includes('employee') ||
+                    header.toLowerCase().includes('name') ||
+                    header.toLowerCase().includes('ชื่อ')
+                );
+
+                if (employeeField) {
+                    allEmployees = [...new Set(excelData.map(row => row[employeeField]).filter(name => name))];
+                } else {
+                    allEmployees = [...new Set(excelData.map(row => row[excelHeaders[0]]).filter(name => name))];
+                }
+
+                console.log('Excel data loaded:', excelData.length, 'records');
+                console.log('Headers:', excelHeaders);
+                console.log('Employees found:', allEmployees.length);
+                addLogEntry(`โหลดไฟล์ Excel สำเร็จ (${excelData.length} รายการ)`);
+                return excelData;
+            } catch (error) {
+                console.error('Error loading Excel file:', error);
+                addLogEntry(`โหลดไฟล์ Excel ล้มเหลว: ${error.message}`);
+                throw error;
+            }
+        }
+
+        function searchEmployees(query) {
+            if (!query || query.length < 1) {
+                hideSearchResults();
+                return;
+            }
+
+            const filteredEmployees = allEmployees.filter(emp =>
+                emp && emp.toString().toLowerCase().includes(query.toLowerCase())
+            );
+
+            displaySearchResults(filteredEmployees);
+        }
+
+        document.getElementById('employeeSearch').addEventListener('input', function(event) {
+            searchEmployees(event.target.value);
+        });
+
+        function displaySearchResults(employees) {
+            const resultsDiv = document.getElementById('searchResults');
+
+            if (employees.length === 0) {
+                hideSearchResults();
+                return;
+            }
+
+            let html = '';
+            employees.slice(0, 10).forEach(emp => {
+                html += `<div class="search-result-item" onclick="selectEmployee('${emp}')">${emp}</div>`;
+            });
+
+            resultsDiv.innerHTML = html;
+            resultsDiv.style.display = 'block';
+        }
+
+        function selectEmployee(employeeName) {
+            document.getElementById('employeeSearch').value = employeeName;
+            selectedEmployee = employeeName;
+            hideSearchResults();
+            addLogEntry(`ค้นหาพนักงาน: ${employeeName}`);
+        }
+
+        function hideSearchResults() {
+            document.getElementById('searchResults').style.display = 'none';
+        }
+
+        async function loadData() {
+            const searchQuery = document.getElementById('employeeSearch').value;
+            const count = parseInt(document.getElementById('recordCount').value);
+
+            if (!count || count <= 0) {
+                showError('กรุณากรอกจำนวนรายการที่ถูกต้อง');
+                addLogEntry('โหลดข้อมูลล้มเหลว: จำนวนรายการไม่ถูกต้อง');
+                return;
+            }
+
+            showLoading(true);
+            hideError();
+
+            try {
+                if (excelData.length === 0) {
+                    await loadExcelData();
+                }
+
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                let filteredData = excelData;
+
+                if (searchQuery) {
+                    const employeeField = excelHeaders.find(header =>
+                        header.toLowerCase().includes('employee') ||
+                        header.toLowerCase().includes('name') ||
+                        header.toLowerCase().includes('ชื่อ') ||
+                        header.toLowerCase().includes('id branch')
+                    ) || excelHeaders[0];
+
+                    filteredData = excelData.filter(row =>
+                        row[employeeField] &&
+                        row[employeeField].toString().toLowerCase().includes(searchQuery.toLowerCase())
+                    );
+                }
+
+                const dataFromBottom = filteredData.slice(-count);
+                currentData = dataFromBottom;
+
+                if (currentData.length === 0) {
+                    showError('ไม่พบข้อมูลที่ตรงกับเงื่อนไขการค้นหา');
+                    addLogEntry('โหลดข้อมูลล้มเหลว: ไม่พบข้อมูล');
+                    return;
+                }
+
+                displayData(currentData);
+                document.getElementById('exportControls').style.display = 'block';
+                addLogEntry(`โหลดข้อมูลสำเร็จ (${currentData.length} รายการ)`);
+
+            } catch (error) {
+                console.error('Load data error:', error);
+                showError('เกิดข้อผิดพลาดในการโหลดข้อมูล: ' + error.message);
+                addLogEntry(`โหลดข้อมูลล้มเหลว: ${error.message}`);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function displayData(data) {
+            const displayArea = document.getElementById('dataDisplay');
+
+            if (data.length === 0) {
+                displayArea.innerHTML = '<p>ไม่พบข้อมูล</p>';
+                return;
+            }
+
+            const columns = excelHeaders;
+
+            let html = `
+                <h3>📋 แสดงข้อมูล (${data.length} รายการ)</h3>
+                <div style="overflow-x: auto;">
+                <table id="dataTableForExport" class="data-table">
+                    <thead>
+                        <tr>
+            `;
+
+            columns.forEach(col => {
+                html += `<th>${col}</th>`;
+            });
+
+            html += `
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            data.forEach((row, index) => {
+                html += '<tr>';
+                columns.forEach(col => {
+                    let value = row[col];
+
+                    if (typeof value === 'number') {
+                        const colName = col.toLowerCase();
+                        if (colName.includes('card') || colName.includes('number')) {
+                            value = String(value);
+                        } else {
+                            value = value.toLocaleString('th-TH');
+                        }
+                    } else if (value == null) {
+                        value = '';
+                    } else {
+                        value = String(value);
+                        const colName = col.toLowerCase();
+                        if (colName.includes('card') || colName.includes('number')) {
+                            value = value.replace(/,/g, '');
+                        }
+                    }
+
+                    html += `<td title="${value}">${value}</td>`;
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody></table></div>';
+            displayArea.innerHTML = html;
+        }
+
+        function showLoading(show) {
+            document.getElementById('loadingIndicator').style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.innerHTML = message;
+            errorElement.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // --- PDF Export with full-content html2canvas (Fixed) ---
+        async function exportToPDF() {
+            if (currentData.length === 0) {
+                showError('ไม่มีข้อมูลสำหรับ Export');
+                addLogEntry('Export PDF ล้มเหลว: ไม่มีข้อมูล');
+                return;
+            }
+
+            const {
+                jsPDF
+            } = window.jspdf;
+            const doc = new jsPDF('l', 'mm', 'a4'); // 'l' for landscape mode
+
+            // Get the table and its container
+            const tableContainer = document.getElementById('dataDisplay');
+            const tableElement = document.getElementById('dataTableForExport');
+
+            // Create and show a loading message
+            const loadingMessage = document.createElement('div');
+            loadingMessage.textContent = 'กำลังสร้างไฟล์ PDF... กรุณารอสักครู่';
+            loadingMessage.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1000; font-weight: bold;';
+            document.body.appendChild(loadingMessage);
+            loadingMessage.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1000; font-weight: bold;';
+            document.body.appendChild(loadingMessage);
+
+            try {
+                // We need to capture the entire table, not just the visible part
+                // The most reliable way is to clone the element and render it off-screen
+                const originalDisplay = tableContainer.style.display;
+                const clone = tableContainer.cloneNode(true);
+                clone.classList.add('temp-table-for-export');
+                document.body.appendChild(clone);
+
+                // Use html2canvas to render the table into an image
+                const canvas = await html2canvas(clone, {
+                    scale: 2, // Improve image quality
+                    useCORS: true,
+                });
+
+                // Remove the temporary clone from the DOM
+                document.body.removeChild(clone);
+
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 287; // A4 landscape width in mm (297) minus margins (10mm each side)
+                const pageHeight = 210; // A4 height in mm
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                // Add the image to the PDF, handling multiple pages if needed
+                doc.addImage(imgData, 'PNG', 5, 5, imgWidth, imgHeight);
+
+                heightLeft -= pageHeight;
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    doc.addPage();
+                    doc.addImage(imgData, 'PNG', 5, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                doc.save('data_export.pdf');
+                addLogEntry(`Export PDF สำเร็จ (${currentData.length} รายการ)`);
+            } catch (error) {
+                console.error('Error exporting to PDF:', error);
+                showError('เกิดข้อผิดพลาดในการสร้างไฟล์ PDF: ' + error.message);
+                addLogEntry(`Export PDF ล้มเหลว: ${error.message}`);
+            } finally {
+                // Always remove the loading message
+                document.body.removeChild(loadingMessage);
+            }
+        }
+        // --- End of PDF Export ---
+
+        function exportToExcel() {
+            if (currentData.length === 0) {
+                showError('ไม่มีข้อมูลสำหรับ Export');
+                addLogEntry('Export Excel ล้มเหลว: ไม่มีข้อมูล');
+                return;
+            }
+
+            // Build the data for export using the original headers,
+            // this ensures the rowIndex is not included.
+            const dataForExport = currentData.map(item => {
+                const newRow = {};
+                excelHeaders.forEach(header => {
+                    newRow[header] = item[header];
+                });
+                return newRow;
+            });
+
+            // Create a worksheet from the filtered data
+            const worksheet = XLSX.utils.json_to_sheet(dataForExport);
+            
+            // แก้ไขเพิ่มเติม: ใส่ "," จำนวนตัวเลขที่เป็นหลักร้อย สำหรับ Col6 และ Col8 (ไม่ปัดเศษ)
+            // และเปลี่ยน Format ของ Col4 เป็น Text
+            const range = XLSX.utils.decode_range(worksheet['!ref']);
+            
+            // หาชื่อคอลัมน์ของคอลัมน์ที่ 4, 6 และ 8
+            let col4Name = null;
+            let col6Name = null;
+            let col8Name = null;
+            
+            // ดึงชื่อคอลัมน์จากแถวแรก
+            for (let C = range.s.c; C <= range.e.c; ++C) {
+                const address = XLSX.utils.encode_cell({r: 0, c: C});
+                if (worksheet[address]) {
+                    if (C === 3) { // คอลัมน์ที่ 4 (index 3)
+                        col4Name = worksheet[address].v;
+                    }
+                    if (C === 5) { // คอลัมน์ที่ 6 (index 5)
+                        col6Name = worksheet[address].v;
+                    }
+                    if (C === 7) { // คอลัมน์ที่ 8 (index 7)
+                        col8Name = worksheet[address].v;
+                    }
+                }
+            }
+            
+            // แก้ไขข้อมูลในคอลัมน์ที่ 4, 6 และ 8
+            for (let R = range.s.r + 1; R <= range.e.r; ++R) { // เริ่มจากแถวที่ 2 (index 1) เพราะแถวแรกเป็น header
+                // Col 4 เป็น Text
+                if (col4Name) {
+                    const address4 = XLSX.utils.encode_cell({r: R, c: 3});
+                    if (worksheet[address4]) {
+                        worksheet[address4].t = 's';
+                        worksheet[address4].v = String(worksheet[address4].v);
+                    }
+                }
+
+                // Col 6
+                if (col6Name) {
+                    const address6 = XLSX.utils.encode_cell({r: R, c: 5});
+                    if (worksheet[address6] && typeof worksheet[address6].v === 'number') {
+                        // แปลงเป็น string ที่มี comma และทศนิยม 2 ตำแหน่ง
+                        worksheet[address6].v = worksheet[address6].v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                        worksheet[address6].t = 's';
+                    }
+                }
+
+                // Col 8
+                if (col8Name) {
+                    const address8 = XLSX.utils.encode_cell({r: R, c: 7});
+                    if (worksheet[address8] && typeof worksheet[address8].v === 'number') {
+                        worksheet[address8].v = worksheet[address8].v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                        worksheet[address8].t = 's';
+                    }
+                }
+            }
+
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Data");
+            XLSX.writeFile(workbook, "data_export.xlsx");
+            addLogEntry(`Export Excel สำเร็จ (${currentData.length} รายการ)`);
+        }
+
+        function updateAdminUI() {
+            const addUserMainBtn = document.getElementById('addUserMainBtn');
+            if (loggedInUser && loggedInUser.username === 'admin') {
+                addUserMainBtn.style.display = 'block';
+            } else {
+                addUserMainBtn.style.display = 'none';
+            }
+        }
+
+        function updateUserDisplay() {
+            const userDisplay = document.getElementById('userDisplay');
+            if (loggedInUser) {
+                userDisplay.textContent = `👤 User: ${loggedInUser.username}`;
+                userDisplay.style.display = 'block';
+            } else {
+                userDisplay.textContent = '';
+                userDisplay.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
